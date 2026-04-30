@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Temperature Converter</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to right, #6366f1, #a855f7, #ec4899);
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: 350px;
+      padding: 2rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      color: black;
+    }
+
+    input:focus, select:focus {
+      box-shadow: 0 0 0 2px #f472b6;
+    }
+
+    .results {
+      margin-top: 1.5rem;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.2);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>🌡 Temperature Converter</h1>
+
+    <input type="number" id="value" placeholder="Enter temperature..." />
+
+    <select id="scale">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <div class="results" id="results" style="display:none;">
+      <div class="box" id="c"></div>
+      <div class="box" id="f"></div>
+      <div class="box" id="k"></div>
+    </div>
+  </div>
+
+  <script>
+    const valueInput = document.getElementById("value");
+    const scaleSelect = document.getElementById("scale");
+
+    const resultsDiv = document.getElementById("results");
+    const c = document.getElementById("c");
+    const f = document.getElementById("f");
+    const k = document.getElementById("k");
+
+    function convertTemperature(val, scale) {
+      let celsius;
+
+      if (scale === "C") celsius = val;
+      else if (scale === "F") celsius = (val - 32) * (5 / 9);
+      else if (scale === "K") celsius = val - 273.15;
+
+      return {
+        C: celsius.toFixed(2),
+        F: ((celsius * 9) / 5 + 32).toFixed(2),
+        K: (celsius + 273.15).toFixed(2)
+      };
+    }
+
+    function update() {
+      const val = parseFloat(valueInput.value);
+
+      if (valueInput.value === "" || isNaN(val)) {
+        resultsDiv.style.display = "none";
+        return;
+      }
+
+      const result = convertTemperature(val, scaleSelect.value);
+
+      c.innerText = `🌡 ${result.C} °C`;
+      f.innerText = `🔥 ${result.F} °F`;
+      k.innerText = `❄ ${result.K} K`;
+
+      resultsDiv.style.display = "block";
+    }
+
+    valueInput.addEventListener("input", update);
+    scaleSelect.addEventListener("change", update);
+  </script>
+
+</body>
+</html>
